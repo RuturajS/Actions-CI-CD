@@ -17,15 +17,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Create daily text file
+      - name: Create timestamped text file
         run: |
           mkdir -p daily
-          echo "Jay Shri Ram" > daily/jay-shri-ram.txt
+          timestamp="$(date -u +'%Y-%m-%d_%H-%M-%S')"
+          file_path="daily/jay-shri-ram-${timestamp}-run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
+          printf 'Jay Shri Ram\n' > "$file_path"
+          echo "TIMESTAMP=$timestamp" >> "$GITHUB_ENV"
+          echo "FILE_PATH=$file_path" >> "$GITHUB_ENV"
 
       - name: Commit and push file
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add daily/jay-shri-ram.txt
-          git commit -m "Daily Jay Shri Ram update" || echo "No changes to commit"
+          git add "$FILE_PATH"
+          git commit -m "Daily Jay Shri Ram update ${TIMESTAMP} UTC"
           git push
