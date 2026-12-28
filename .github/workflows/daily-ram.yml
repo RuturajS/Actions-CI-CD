@@ -23,11 +23,13 @@ jobs:
           timestamp="$(date -u +'%Y-%m-%d_%H-%M-%S')"
           file_path="daily/jay-shri-ram-${timestamp}-run-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
           printf 'Jay Shri Ram\n' > "$file_path"
+          echo "TIMESTAMP=$timestamp" >> "$GITHUB_ENV"
+          echo "FILE_PATH=$file_path" >> "$GITHUB_ENV"
 
       - name: Commit and push file
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$file_path"
-          git commit -m "Daily Jay Shri Ram update ${timestamp} UTC"
+          git add "$FILE_PATH"
+          git commit -m "Daily Jay Shri Ram update ${TIMESTAMP} UTC"
           git push
